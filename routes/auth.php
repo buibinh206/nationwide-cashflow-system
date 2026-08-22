@@ -17,6 +17,21 @@ Route::middleware('guest')->group(function () {
 
     Route::post('register', [RegisteredUserController::class, 'store']);
 
+    Route::get('admin/login', [App\Http\Controllers\Auth\AdminAuthenticatedSessionController::class, 'create'])
+        ->name('admin.login');
+
+    Route::post('admin/login', [App\Http\Controllers\Auth\AdminAuthenticatedSessionController::class, 'store']);
+
+    Route::get('treasury/login', [App\Http\Controllers\Auth\TreasuryAuthenticatedSessionController::class, 'create'])
+        ->name('treasury.login');
+
+    Route::post('treasury/login', [App\Http\Controllers\Auth\TreasuryAuthenticatedSessionController::class, 'store']);
+
+    Route::get('branch/login', [App\Http\Controllers\Auth\BranchAuthenticatedSessionController::class, 'create'])
+        ->name('branch.login');
+
+    Route::post('branch/login', [App\Http\Controllers\Auth\BranchAuthenticatedSessionController::class, 'store']);
+
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 

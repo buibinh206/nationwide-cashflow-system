@@ -29,15 +29,43 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = Auth::user();
-        $fallback = route('dashboard', absolute: false);
 
+        // Block admins from employee portal
         if ($user->hasRole('Quản trị hệ thống')) {
-            $fallback = route('admin.dashboard', absolute: false);
-        } elseif ($user->hasRole('Giám đốc nguồn vốn')) {
-            $fallback = route('treasury.dashboard', absolute: false);
-        } elseif ($user->hasRole('Giám đốc chi nhánh')) {
-            $fallback = route('branch.dashboard', absolute: false);
-        } elseif ($user->hasRole('Giao dịch viên - Thủ quỹ')) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Bạn là Quản trị viên. Vui lòng truy cập Cổng Quản trị (/admin/login) để đăng nhập.',
+            ]);
+        }
+
+        // Block treasury directors from employee portal
+        if ($user->hasRole('Giám đốc nguồn vốn')) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Bạn thuộc Ban Giám Đốc. Vui lòng truy cập Cổng Giám đốc nguồn vốn (/treasury/login) để đăng nhập.',
+            ]);
+        }
+
+        // Block branch directors from employee portal
+        if ($user->hasRole('Giám đốc chi nhánh')) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Bạn là Giám đốc chi nhánh. Vui lòng truy cập Cổng Giám đốc chi nhánh (/branch/login) để đăng nhập.',
+            ]);
+        }
+
+        $fallback = route('dashboard', absolute: false);
+        
+        if ($user->hasRole('Giao dịch viên - Thủ quỹ')) {
             $fallback = route('teller.dashboard', absolute: false);
         } elseif ($user->hasRole('Kiểm soát viên - Thanh tra')) {
             $fallback = route('auditor.dashboard', absolute: false);
