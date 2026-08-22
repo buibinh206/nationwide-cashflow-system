@@ -44,6 +44,9 @@ class RegisteredUserController extends Controller
 
         $user->assignRole('Giao dịch viên - Thủ quỹ');
 
+        // Gửi email chào mừng và thông báo đăng ký thành công
+        $user->notify(new \App\Notifications\WelcomeUserNotification());
+
         event(new Registered($user));
 
         Auth::login($user);
