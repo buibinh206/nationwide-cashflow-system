@@ -22,7 +22,6 @@
                    type="email" 
                    name="email" 
                    :value="old('email')" 
-                   required 
                    autofocus 
                    placeholder="Nhập email của bạn" />
             <x-input-error :messages="$errors->get('email')" class="mt-2 text-rose-400" />
