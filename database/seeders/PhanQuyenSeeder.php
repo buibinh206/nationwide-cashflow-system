@@ -98,6 +98,16 @@ class PhanQuyenSeeder extends Seeder
                 'name' => 'Thanh Tra',
                 'email' => 'auditor@bank.local',
                 'role' => 'Kiểm soát viên - Thanh tra'
+            ],
+            [
+                'name' => 'Tài Khoản Chung',
+                'email' => 'shared@bank.local',
+                'role' => [
+                    'Giám đốc nguồn vốn',
+                    'Giám đốc chi nhánh',
+                    'Giao dịch viên - Thủ quỹ',
+                    'Kiểm soát viên - Thanh tra'
+                ]
             ]
         ];
 
@@ -109,7 +119,14 @@ class PhanQuyenSeeder extends Seeder
                     'password' => Hash::make('12345678'),
                 ]
             );
-            $user->assignRole($userData['role']);
+            
+            if (is_array($userData['role'])) {
+                foreach ($userData['role'] as $role) {
+                    $user->assignRole($role);
+                }
+            } else {
+                $user->assignRole($userData['role']);
+            }
         }
     }
 }
