@@ -32,6 +32,16 @@ Route::middleware('guest')->group(function () {
 
     Route::post('branch/login', [App\Http\Controllers\Auth\BranchAuthenticatedSessionController::class, 'store']);
 
+    Route::get('teller/login', [App\Http\Controllers\Auth\TellerAuthenticatedSessionController::class, 'create'])
+        ->name('teller.login');
+
+    Route::post('teller/login', [App\Http\Controllers\Auth\TellerAuthenticatedSessionController::class, 'store']);
+
+    Route::get('auditor/login', [App\Http\Controllers\Auth\AuditorAuthenticatedSessionController::class, 'create'])
+        ->name('auditor.login');
+
+    Route::post('auditor/login', [App\Http\Controllers\Auth\AuditorAuthenticatedSessionController::class, 'store']);
+
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
