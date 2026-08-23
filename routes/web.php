@@ -12,9 +12,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    Route::get('/admin', function () {
-        return view('dashboard'); // Placeholder
-    })->middleware('role:Quản trị hệ thống')->name('admin.dashboard');
+    Route::middleware('role:Quản trị hệ thống')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', function () {
+            return view('admin.dashboard'); 
+        })->name('dashboard');
+
+        Route::resource('branches', \App\Http\Controllers\Admin\BranchController::class);
+        Route::resource('branches.vaults', \App\Http\Controllers\Admin\VaultController::class)->except(['index', 'show']);
+    });
 
     Route::get('/treasury', function () {
         return view('dashboard'); // Placeholder
