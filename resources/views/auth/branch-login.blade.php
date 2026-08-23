@@ -11,7 +11,7 @@
         @csrf
 
         <!-- Email Address -->
-        <div>
+        <div x-data="{ showEmailError: true }">
             <label for="email" class="block text-sm font-medium text-slate-300 mb-1">
                 Tên đăng nhập (Email)
             </label>
@@ -22,8 +22,11 @@
                    :value="old('email')" 
                    autofocus 
                    autocomplete="username" 
-                   placeholder="branch.manager@bank.local" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2 text-rose-400" />
+                   placeholder="branch.manager@bank.local"
+                   @input="showEmailError = false" />
+            <div x-show="showEmailError" x-transition.opacity>
+                <x-input-error :messages="$errors->get('email')" class="mt-2 text-rose-400" />
+            </div>
         </div>
 
         <!-- Password -->
