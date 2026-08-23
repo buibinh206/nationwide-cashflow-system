@@ -29,7 +29,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::get('/treasury', function () {
-        return view('dashboard'); // Placeholder
+        return view('treasury.dashboard');
     })->middleware('role:Giám đốc nguồn vốn')->name('treasury.dashboard');
 
     Route::get('/branch', function () {
