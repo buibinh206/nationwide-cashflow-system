@@ -61,8 +61,19 @@
             </div>
 
             <!-- Navigation Links -->
+            @php
+                $dashboardRoute = route('dashboard');
+                $dashboardRouteName = 'dashboard';
+                if (Auth::user()->hasRole('Quản trị hệ thống')) {
+                    $dashboardRoute = route('admin.dashboard');
+                    $dashboardRouteName = 'admin.dashboard';
+                } elseif (Auth::user()->hasRole('Giám đốc nguồn vốn')) {
+                    $dashboardRoute = route('treasury.dashboard');
+                    $dashboardRouteName = 'treasury.dashboard';
+                }
+            @endphp
             <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-600/30 text-blue-100' : 'text-gray-300 hover:text-white hover-bg-navy-light' }} rounded-lg group transition-all-300">
+                <a href="{{ $dashboardRoute }}" class="flex items-center px-4 py-3 {{ request()->routeIs($dashboardRouteName) ? 'bg-blue-600/30 text-blue-100' : 'text-gray-300 hover:text-white hover-bg-navy-light' }} rounded-lg group transition-all-300">
                     <i class="fas fa-home w-6 text-center mr-2"></i>
                     <span class="font-medium">Dashboard</span>
                 </a>

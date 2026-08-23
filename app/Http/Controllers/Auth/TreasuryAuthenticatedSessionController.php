@@ -39,7 +39,7 @@ class TreasuryAuthenticatedSessionController extends Controller
             $request->session()->regenerateToken();
 
             throw ValidationException::withMessages([
-                'email' => 'Tài khoản của bạn không có quyền truy cập cổng Giám đốc nguồn vốn. Vui lòng quay lại Cổng Nhân viên.',
+                'email' => 'Truy cập bị từ chối: Phân quyền tài khoản không hợp lệ. Vui lòng sử dụng đúng cổng đăng nhập dành cho cấp độ của bạn.',
             ]);
         }
 
