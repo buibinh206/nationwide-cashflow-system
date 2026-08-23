@@ -70,6 +70,9 @@
                 } elseif (Auth::user()->hasRole('Giám đốc nguồn vốn')) {
                     $dashboardRoute = route('treasury.dashboard');
                     $dashboardRouteName = 'treasury.dashboard';
+                } elseif (Auth::user()->hasRole('Giám đốc chi nhánh')) {
+                    $dashboardRoute = route('branch.dashboard');
+                    $dashboardRouteName = 'branch.dashboard';
                 }
             @endphp
             <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">

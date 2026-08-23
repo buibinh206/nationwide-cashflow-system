@@ -33,7 +33,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->middleware('role:Giám đốc nguồn vốn')->name('treasury.dashboard');
 
     Route::get('/branch', function () {
-        return view('dashboard'); // Placeholder
+        return view('branch.dashboard');
     })->middleware('role:Giám đốc chi nhánh')->name('branch.dashboard');
 
     Route::get('/teller', function () {
