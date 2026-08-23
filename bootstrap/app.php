@@ -12,6 +12,26 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectUsersTo(function (Request $request) {
+            $user = $request->user();
+            if ($user && $user->hasRole('Quản trị hệ thống')) {
+                return route('admin.dashboard', absolute: false);
+            }
+            if ($user && $user->hasRole('Giám đốc nguồn vốn')) {
+                return route('treasury.dashboard', absolute: false);
+            }
+            if ($user && $user->hasRole('Giám đốc chi nhánh')) {
+                return route('branch.dashboard', absolute: false);
+            }
+            if ($user && $user->hasRole('Giao dịch viên - Thủ quỹ')) {
+                return route('teller.dashboard', absolute: false);
+            }
+            if ($user && $user->hasRole('Kiểm soát viên - Thanh tra')) {
+                return route('auditor.dashboard', absolute: false);
+            }
+            return route('dashboard', absolute: false);
+        });
+
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,

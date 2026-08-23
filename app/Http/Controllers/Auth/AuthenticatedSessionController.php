@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -37,7 +38,7 @@ class AuthenticatedSessionController extends Controller
             $request->session()->regenerateToken();
 
             throw ValidationException::withMessages([
-                'email' => 'Bạn là Quản trị viên. Vui lòng truy cập Cổng Quản trị (/admin/login) để đăng nhập.',
+                'email' => 'Truy cập bị từ chối: Phân quyền Quản trị viên không hợp lệ tại cổng này. Vui lòng sử dụng Cổng Quản trị hệ thống để đăng nhập.',
             ]);
         }
 
@@ -48,7 +49,7 @@ class AuthenticatedSessionController extends Controller
             $request->session()->regenerateToken();
 
             throw ValidationException::withMessages([
-                'email' => 'Bạn thuộc Ban Giám Đốc. Vui lòng truy cập Cổng Giám đốc nguồn vốn (/treasury/login) để đăng nhập.',
+                'email' => 'Truy cập bị từ chối: Phân quyền Giám đốc Nguồn vốn không hợp lệ tại cổng này. Vui lòng sử dụng Cổng Quản lý Nguồn vốn để đăng nhập.',
             ]);
         }
 
@@ -59,7 +60,7 @@ class AuthenticatedSessionController extends Controller
             $request->session()->regenerateToken();
 
             throw ValidationException::withMessages([
-                'email' => 'Bạn là Giám đốc chi nhánh. Vui lòng truy cập Cổng Giám đốc chi nhánh (/branch/login) để đăng nhập.',
+                'email' => 'Truy cập bị từ chối: Phân quyền Giám đốc Chi nhánh không hợp lệ tại cổng này. Vui lòng sử dụng Cổng Điều hành Chi nhánh để đăng nhập.',
             ]);
         }
 

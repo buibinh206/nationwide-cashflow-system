@@ -8,7 +8,14 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', function () {
+    Route::get('/dashboard', function (Illuminate\Http\Request $request) {
+        $user = $request->user();
+        if ($user->hasRole('Quản trị hệ thống')) return redirect()->route('admin.dashboard');
+        if ($user->hasRole('Giám đốc nguồn vốn')) return redirect()->route('treasury.dashboard');
+        if ($user->hasRole('Giám đốc chi nhánh')) return redirect()->route('branch.dashboard');
+        if ($user->hasRole('Giao dịch viên - Thủ quỹ')) return redirect()->route('teller.dashboard');
+        if ($user->hasRole('Kiểm soát viên - Thanh tra')) return redirect()->route('auditor.dashboard');
+        
         return view('dashboard');
     })->name('dashboard');
 

@@ -62,7 +62,7 @@
 
             <!-- Navigation Links -->
             <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-                <a href="#" class="flex items-center px-4 py-3 bg-blue-600/30 text-blue-100 rounded-lg group transition-all-300">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-600/30 text-blue-100' : 'text-gray-300 hover:text-white hover-bg-navy-light' }} rounded-lg group transition-all-300">
                     <i class="fas fa-home w-6 text-center mr-2"></i>
                     <span class="font-medium">Dashboard</span>
                 </a>
@@ -101,15 +101,18 @@
             <div class="border-t border-white/10 p-4">
                 <div class="flex items-center">
                     <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold mr-3 shadow-md">
-                        A
+                        {{ Auth::check() ? strtoupper(substr(Auth::user()->name, 0, 1)) : 'A' }}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium text-white truncate">Admin User</p>
-                        <p class="text-xs text-gray-400 truncate">admin@system.com</p>
+                        <p class="text-sm font-medium text-white truncate">{{ Auth::user()->name ?? 'Admin User' }}</p>
+                        <p class="text-xs text-gray-400 truncate">{{ Auth::user()->email ?? 'admin@system.com' }}</p>
                     </div>
-                    <button class="text-gray-400 hover:text-white transition-all-300">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
                 </div>
             </div>
         </aside>
